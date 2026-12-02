@@ -38,7 +38,7 @@ const M=m=>a=>A2(a,x=>x.length?Math[m](...x):0);
 const A2=(a,f)=>{let o=[];for(let g of a){let p=g.q;if(p)R(p,v=>{if(v===+v)o.push(v)});else{let v=N(g());if(v===+v)o.push(v)}}return f(o)};
 const U=(v,p,t)=>{let f=-1;R(p,(x,i)=>{if(x==null||x.e||W(x)!=W(v))return;let o=S(x,v);if(!t){if(!o){f=i;return 1}}else if(o*t>0)return 1;else f=i},1);return f};
 const h=(a,l)=>{let t=X(a[0]()),n=a[1]?N(a[1]())|0:1;if(n<0)T(0);return l?t.slice(0,n):n?t.slice(-n):''};
-const j=(a,k)=>{let n=N(a[0]())|0;if(n<61||n>2958465)T(5);let d=new Date((n-25569)*864e5);return[d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()][k]};
+const j=(a,k)=>{let n=N(a[0]())|0;if(n<61||n>2958465)T(5);let d=new Date((n-25569)*864e5);return d['getUTC'+['FullYear','Month','Date'][k]]()+(k==1)};
 const G2=a=>{let v=a[0]();if(v==null)T(4);let p=a[1].q;if(!p)T(0);return[v,p]};
 const Z={
 sum:a=>A2(a,x=>F(C(x))),
@@ -61,5 +61,5 @@ let th=y?P(s.slice(1)):null,v=y?null:s[0]=="'"?s.slice(1):H[s]??(s&&+s==s?+s:s);
 let x=[c,n,y,th,v,r,D,n*32+c];A.set(x[7],x);if(y)Fd.push(x)}
 for(const x of Fd)x[8]=Fd.filter(z=>x[6].has(z[7]));
 for(const x of Fd){let s=new Set(),a=[...x[8]];while(a.length){let y=a.pop();if(y==x){x[9]=1;break}else if(!s.has(y)){s.add(y);a.push(...y[8])}}}
-let o='';for(let x of Fd){let v;try{v=V(x[0],x[1]);v=W(v)?W(v)==1?JSON.stringify(v):v?'TRUE':'FALSE':v+''}catch(e){v=e}o+=x[5]+'\t'+v+'\n'}
+let o='';for(let x of Fd){let v;try{v=V(x[0],x[1]);v=W(v)?W(v)==1?JSON.stringify(v):v?'TRUE':'FALSE':v}catch(e){v=e}o+=x[5]+'\t'+v+'\n'}
 fs.mkdirSync(O+'/'+id,{recursive:true});fs.writeFileSync(O+'/'+id+'/values.txt',o)}
