@@ -3,7 +3,7 @@ const{MAKEFUN_INPUT_DIR:I='/input',MAKEFUN_OUTPUT_DIR:O='/output'}=process.env;
 const E='#VALUE! #DIV/0! #REF! #NAME? #N/A #NUM! #CIRC!'.split(' ');
 const Q=/\s*(?:([\d.]+)|("(?:[^"]|"")*")|(\$?[A-Z]\$?\d+)|([A-Za-z]\w*)|([<>=]+|[-+*/^&%(),:]))/gy;
 const L=['=<><>>=<=','&','+-','*/','^',''];
-let A,G,D=new Set(),q,p;
+let A,G,D,q,p;
 const k=s=>[...s.matchAll(Q)].map(m=>m[1]??m[2]??(m[3]?'@'+m[3].replaceAll('$',''):m[4]?.toUpperCase()??m[5]));
 const P=s=>{let t=k(s),i=0;D=new Set();
 const o=v=>t[i]==v,x=v=>{if(!o(v))throw 0;i++},c=s=>[s.charCodeAt(0)-64,+s.slice(1)];
@@ -39,5 +39,5 @@ A=new Map();let W=[];
 for(let l of fs.readFileSync(`${I}/${id}/workbook.txt`,'utf8').match(/[^\n]+/g)){let[r,s]=l.split('\t'),c=r.charCodeAt(0)-64,n=+r.slice(1),y=s[0]=='=',t=y?P(s.slice(1)):null,v=y?null:s[0]=="'"?s.slice(1):H[s]??(s&&+s==s?+s:s),x=[c,n,y,t,v,r,D,n*32+c];A.set(x[7],x);if(y)W.push(x)}
 G=new Set();
 const dp=x=>W.filter(y=>x[6].has(y[7]));
-for(let x of W){let s=new Set(),a=dp(x);while(a.length){let y=a.pop();if(y==x)G.add(x);else if(!s.has(y)){s.add(y);a.push(...dp(y))}}}
+for(let x of W){let s=new Set(),a=dp(x);while(a.length){let y=a.pop();if(y==x)G.add(x);else s.has(y)||(s.add(y),a.push(...dp(y)))}}
 let d=O+'/'+id,o='';for(let x of W){let v;try{v=f(V(x[0],x[1]))}catch(e){v=e}o+=x[5]+'\t'+v+'\n'}fs.mkdirSync(d,{recursive:true});fs.writeFileSync(d+'/values.txt',o)}
